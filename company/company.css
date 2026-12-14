@@ -28,8 +28,9 @@ p + p { margin-top: .85rem; }
 
 .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.6rem; padding-block: .6rem; }
-.wordmark { font-weight: 800; font-size: 1.35rem; text-decoration: none; white-space: nowrap; }
-.wordmark span { margin-left: .22rem; font-size: .8rem; letter-spacing: .09em; }
+.brand-identity { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+.brand-logo { display: block; width: 3.75rem; height: auto; flex: none; }
+.wordmark { font-weight: 800; font-size: clamp(1.05rem, 2.2vw, 1.35rem); line-height: 1.35; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
 nav a, .workbench { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 nav a:hover, .workbench:hover { text-decoration: underline; }
@@ -57,6 +58,9 @@ h1 { font-size: clamp(2.45rem, 5.8vw, 4.65rem); letter-spacing: -.045em; }
 .results, .pending { color: var(--muted); font-size: .9rem; }
 .cards, .reference-grid, .guide, .inquiry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
 .cards { margin-top: .85rem; }
+@media (min-width: 62rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .card { padding: 1.35rem; border-radius: .6rem; border: 1px solid var(--line); background: var(--white); }
 .kind { color: var(--green); font-size: .85rem; font-weight: 750; margin-bottom: .45rem; }
 .card h3 { font-size: 1.35rem; }
@@ -84,6 +88,7 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
 
 @media (max-width: 43rem) {
   .header-inner { flex-wrap: wrap; }
+  .brand-logo { width: 3.25rem; }
   nav { order: 3; width: 100%; gap: .15rem 1rem; }
   nav a { font-size: .95rem; }
   .hero-inner, .cards, .reference-grid, .guide, .inquiry { grid-template-columns: minmax(0, 1fr); }
