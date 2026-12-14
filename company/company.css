@@ -78,7 +78,9 @@ label span { font-size: .87rem; font-weight: 400; }
 select, input, textarea { width: 100%; min-height: 2.75rem; border: 1px solid #8aa295; padding: .5rem; border-radius: .35rem; background: var(--white); }
 form .button { justify-self: start; margin-top: .4rem; }
 output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white); padding: .8rem; border: 1px solid var(--line); border-radius: .35rem; }
-.site-footer { display: flex; justify-content: space-between; padding-block: 1.6rem; }
+.site-footer { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: flex-start; justify-content: space-between; padding-block: 1.6rem; }
+.footer-login details { margin-top: .25rem; font-size: .875rem; }
+.footer-login summary { cursor: pointer; }
 
 @media (max-width: 43rem) {
   .header-inner { flex-wrap: wrap; }
