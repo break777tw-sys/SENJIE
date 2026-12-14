@@ -18,11 +18,16 @@ a[data-original]{display:inline-block;text-decoration:none;cursor:pointer;max-wi
 .upload-queue{padding:0;list-style:none;display:grid;gap:8px}
 .upload-queue li{padding:12px;border:1px solid #dce4de;border-radius:10px;overflow-wrap:anywhere}
 .upload-queue span{display:block;margin-top:4px}.job-info{min-width:0;overflow-wrap:anywhere}
+
+.site-company-link,.module-switch .site-home-link{margin-top:8px}
+.module-switch{gap:0}
+.module-switch .site-home-link{background:transparent}
+@media(max-width:700px){.site-company-link,.module-switch .site-home-link{margin:0 0 8px}}
 </style></head>
 <body>
-<aside class="sidebar"><div class="brand" id="site-brand"><span class="brand-icon">森</span><span>SENJIE<small>模組總入口 · 開發版</small></span></div><a class="brand" id="card-brand" href="#cards" hidden><span class="brand-icon">森</span><span>名片工作台<small>名稱待你確認</small></span></a><a class="site-home-link" id="site-home-link" href="#home" data-route="home">SENJIE 總入口</a><div id="card-navigation" hidden><div class="side-label">名片／人脈</div><nav aria-label="名片／人脈功能"><button data-view="cards">▦ <span>名片資料庫</span></button><button data-view="inbox">▣ <span>名片收件匣</span></button><button data-view="followups">◷ <span>合作與追蹤</span></button><button data-view="connections">⇄ <span>入口與資料</span></button></nav></div><div class="side-bottom"><span class="leaf">✳</span><p>每一次認識，都能接續。<small>保留脈絡，讓合作慢慢長出來。</small></p></div></aside>
+<aside class="sidebar"><div class="brand" id="site-brand"><span class="brand-icon">森</span><span>SENJIE<small>模組總入口 · 開發版</small></span></div><a class="brand" id="card-brand" href="#cards" hidden><span class="brand-icon">森</span><span>名片工作台<small>名稱待你確認</small></span></a><a class="site-home-link" id="site-home-link" href="#home" data-route="home">SENJIE 總入口</a><a id="site-company" class="site-home-link site-company-link" href="https://break777tw-sys.github.io/SENJIE/company/" target="_top" rel="noopener noreferrer">返回森捷官網</a><nav id="module-switch" class="module-switch" aria-label="切換工作模組" hidden><a id="switch-people" class="site-home-link" href="#cards" data-route="cards">名片／人脈</a><a id="switch-conversations" class="site-home-link" href="#conversations" data-route="conversations">對話與偏好</a></nav><div id="card-navigation" hidden><div class="side-label">名片／人脈</div><nav aria-label="名片／人脈功能"><button data-view="cards">▦ <span>名片資料庫</span></button><button data-view="inbox">▣ <span>名片收件匣</span></button><button data-view="followups">◷ <span>合作與追蹤</span></button><button data-view="connections">⇄ <span>入口與資料</span></button></nav></div><div class="side-bottom"><span class="leaf">✳</span><p>每一次認識，都能接續。<small>保留脈絡，讓合作慢慢長出來。</small></p></div></aside>
 <main><header><div class="breadcrumb"><span id="module-crumb" hidden>名片／人脈 / </span><span id="crumb">SENJIE 總入口</span></div><div class="mode"><i></i> 本地示範 · 未連線</div></header>
-<section id="auth-panel" class="auth-panel" hidden><div><strong>SENJIE 帳號</strong><p id="auth-status">使用 Google 帳號登入</p></div><button id="site-login" class="primary">使用 Google 登入</button><button id="site-logout" class="secondary" hidden>登出網站</button><a id="site-entry" class="secondary" href="https://break777tw-sys.github.io/SENJIE/" target="_top" hidden>返回入口</a></section>
+<section id="auth-panel" class="auth-panel" hidden><div><strong>SENJIE 帳號</strong><p id="auth-status">使用 Google 帳號登入</p></div><button id="site-login" class="primary">使用 Google 登入</button><button id="site-logout" class="secondary" hidden>登出網站</button><a id="site-entry" class="secondary" href="https://break777tw-sys.github.io/SENJIE/" target="_top" hidden>返回工作台入口</a></section>
 <section class="notice" hidden></section><p id="upload-global" class="callout" role="status" hidden></p>
 <section id="home" class="view"><div class="page-title"><div><p class="eyebrow">我的工作空間</p><h1>SENJIE 總入口</h1><p class="subtitle">選擇工作模組，接續手上的事。</p></div></div><div class="module-grid"><a id="open-people-module" class="module-card" href="#cards" data-route="cards" aria-label="開啟名片／人脈"><span class="module-icon" aria-hidden="true">森</span><h2>名片／人脈</h2><p>查找人物與資源、整理名片收件，追蹤下一步合作。</p><span class="module-action">開啟名片／人脈</span></a><a id="open-conversations-module" class="module-card" href="#conversations" data-route="conversations"><span class="module-icon" aria-hidden="true">聊</span><h2>對話與偏好</h2><p>查看對話示例，整理回覆偏好。</p><span class="module-action">開啟對話與偏好</span></a></div></section>
 <section id="conversations" class="view" hidden><div class="page-title"><div><h1>對話與偏好</h1><p class="subtitle">虛構示例工作區</p></div><button id="reload-conversations" class="secondary" data-demo-reload>重新讀取對話與偏好</button></div><p class="callout">本頁兩回合皆為虛構示例。沒有接通 LINE、沒有呼叫 AI，也沒有產生模型費用。</p><p data-demo-status role="status">登入後可讀取示例。</p><div data-demo-content></div><form class="callout"><h2>示例偏好</h2><label>僅套用於虛構對話 DEMO_CHAT_001<textarea name="demo-preference" rows="3" maxlength="500" required></textarea></label><button id="save-demo-preference" class="primary" type="submit" disabled>保存示例偏好</button></form></section>
@@ -251,6 +256,9 @@ function showView(view){
   document.querySelectorAll('[data-view]').forEach(button=>{button.classList.toggle('active',button.dataset.view===view);if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
   $('#site-brand').hidden=cardModule;$('#card-brand').hidden=!cardModule;$('#card-navigation').hidden=!cardModule;$('#module-crumb').hidden=!cardModule;
   $('#site-home-link').textContent=home?'SENJIE 總入口':'返回 SENJIE 總入口';
+  $('#module-switch').hidden=home;
+  $('#switch-people').hidden=cardModule;
+  $('#switch-conversations').hidden=view==='conversations';
   $('#crumb').textContent=routeLabels[view];document.title=home?'SENJIE 總入口 · 開發版':routeLabels[view]+' · SENJIE';
   if(view==='inbox')prepareOriginalLinks();
 }
@@ -562,6 +570,9 @@ if(transport){
     if(document.documentElement)document.documentElement.dataset.auth='signed-in';
     $('#auth-panel').hidden=false;$('#site-login').hidden=true;$('#site-logout').hidden=true;
     $('#auth-status').textContent='已使用 Google 帳號登入';$('#site-entry').hidden=false;
+    const companyLink=$('#site-company');
+    companyLink.setAttribute('target','_blank');
+    companyLink.textContent='返回森捷官網（另開分頁）';
     $('#site-entry').addEventListener('click',event=>{if(saving||importBusy){event.preventDefault();notify('請等待目前保存完成後再返回。');}});
     refresh().then(()=>document.querySelector('[data-connection="sheets"]').textContent=loaded?'已讀取 Google 資料':'讀取失敗');
   }

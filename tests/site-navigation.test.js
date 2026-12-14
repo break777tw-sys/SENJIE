@@ -65,3 +65,17 @@ test('桌面沿用原定位與路由，沒有新增捲動指令',async()=>{
  await page.navigate('home');await page.navigate('cards');for(const event of ['load','pageshow','hashchange'])await page.emitWindow(event);
  assert.deepEqual(page.scrollCalls,[]);assert.equal(page.context.window.scrollY,486);assert.deepEqual(visible(page),['cards']);assert.equal(page.context.window.location.hash,'#cards');
 });
+
+test('從登入後側邊欄直接往返對話與名片，不重新載入、登入或取資料',async()=>{
+ const page=await pageAt('#cards'),calls=page.calls.length;
+ const workbenchHash=page.context.window.location;
+ assert.equal(page.nodes.get('switch-people').hidden,true);
+ await page.nodes.get('switch-conversations').click();
+ assert.deepEqual(visible(page),['conversations']);
+ assert.equal(page.nodes.get('switch-conversations').hidden,true);
+ await page.nodes.get('switch-people').click();
+ assert.deepEqual(visible(page),['cards']);
+ assert.equal(page.context.window.location,workbenchHash);
+ assert.equal(page.calls.length,calls);
+ assert.equal(page.nodes.get('site-company').getAttribute('target'),'_blank');
+});

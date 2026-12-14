@@ -31,6 +31,9 @@ function showView(view){
   document.querySelectorAll('[data-view]').forEach(button=>{button.classList.toggle('active',button.dataset.view===view);if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
   $('#site-brand').hidden=cardModule;$('#card-brand').hidden=!cardModule;$('#card-navigation').hidden=!cardModule;$('#module-crumb').hidden=!cardModule;
   $('#site-home-link').textContent=home?'SENJIE 總入口':'返回 SENJIE 總入口';
+  $('#module-switch').hidden=home;
+  $('#switch-people').hidden=cardModule;
+  $('#switch-conversations').hidden=view==='conversations';
   $('#crumb').textContent=routeLabels[view];document.title=home?'SENJIE 總入口 · 開發版':routeLabels[view]+' · SENJIE';
   if(view==='inbox')prepareOriginalLinks();
 }
@@ -342,6 +345,9 @@ if(transport){
     if(document.documentElement)document.documentElement.dataset.auth='signed-in';
     $('#auth-panel').hidden=false;$('#site-login').hidden=true;$('#site-logout').hidden=true;
     $('#auth-status').textContent='已使用 Google 帳號登入';$('#site-entry').hidden=false;
+    const companyLink=$('#site-company');
+    companyLink.setAttribute('target','_blank');
+    companyLink.textContent='返回森捷官網（另開分頁）';
     $('#site-entry').addEventListener('click',event=>{if(saving||importBusy){event.preventDefault();notify('請等待目前保存完成後再返回。');}});
     refresh().then(()=>document.querySelector('[data-connection="sheets"]').textContent=loaded?'已讀取 Google 資料':'讀取失敗');
   }

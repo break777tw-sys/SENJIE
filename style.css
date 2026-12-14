@@ -16,3 +16,8 @@ a[data-original]{display:inline-block;text-decoration:none;cursor:pointer;max-wi
 .upload-queue{padding:0;list-style:none;display:grid;gap:8px}
 .upload-queue li{padding:12px;border:1px solid #dce4de;border-radius:10px;overflow-wrap:anywhere}
 .upload-queue span{display:block;margin-top:4px}.job-info{min-width:0;overflow-wrap:anywhere}
+
+.site-company-link,.module-switch .site-home-link{margin-top:8px}
+.module-switch{gap:0}
+.module-switch .site-home-link{background:transparent}
+@media(max-width:700px){.site-company-link,.module-switch .site-home-link{margin:0 0 8px}}
