@@ -4,6 +4,7 @@ import { searchPeople } from './search.js';
 import { createTransport } from './transport.js';
 import { initConversations } from './conversations.js';
 const transport=createTransport();
+const isPublicEntry=transport?.kind==='redirect';
 let cards=transport?[]:demoCards.map(c=>({...c})), editing=null, sequence=cards.length, saving=false, pendingRequest=null, loaded=!transport;
 let importSources=[],archiveRecoveries=[],reviewSources=null,importBusy=false,photoReady=false,photoOCR=false,connectionEpoch=0;
 let uploadQueue=[],uploadBatchId='',hasCarriedUploads=false;
@@ -23,7 +24,7 @@ function restoreNarrowEntry(){
   routeScrollFrame=window.requestAnimationFrame(()=>{routeScrollFrame=null;window.scrollTo(0,0);});
 }
 function showView(view){
-  if(!Object.hasOwn(routeLabels,view))view='home';
+  if(isPublicEntry||!Object.hasOwn(routeLabels,view))view='home';
   if(activeView===view)return;
   if($('#detail').open)$('#detail').close();
   activeView=view;const home=view==='home',cardModule=!home&&view!=='conversations';
@@ -31,6 +32,7 @@ function showView(view){
   document.querySelectorAll('[data-view]').forEach(button=>{button.classList.toggle('active',button.dataset.view===view);if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
   $('#site-brand').hidden=cardModule;$('#card-brand').hidden=!cardModule;$('#card-navigation').hidden=!cardModule;$('#module-crumb').hidden=!cardModule;
   $('#site-home-link').textContent=home?'SENJIE 總入口':'返回 SENJIE 總入口';
+  $('#workspace-home').hidden=isPublicEntry;
   $('#module-switch').hidden=home;
   $('#switch-people').hidden=cardModule;
   $('#switch-conversations').hidden=view==='conversations';
@@ -38,7 +40,7 @@ function showView(view){
   if(view==='inbox')prepareOriginalLinks();
 }
 function navigate(view){
-  if(!Object.hasOwn(routeLabels,view))return;
+  if(!Object.hasOwn(routeLabels,view)||(isPublicEntry&&view!=='home'))return;
   showView(view);if(window.location.hash!=='#'+view)window.location.hash='#'+view;
   restoreNarrowEntry();
 }
@@ -327,7 +329,7 @@ if(transport){
     transport.onConnectionChange(({connected,session})=>{
       if(document.documentElement)document.documentElement.dataset.auth=connected?'signed-in':'signed-out';
       $('#site-login').hidden=connected;$('#site-logout').hidden=!connected;
-      $('#auth-status').textContent=connected?'已登入 '+session.email:'使用 Google 帳號登入';
+      $('#auth-status').textContent=connected?'已登入 '+session.email:isPublicEntry?'尚未登入':'使用 Google 帳號登入';
       $('#refresh').disabled=!connected;
       if(!connected){
         clearWorkspace();$('.mode').textContent='尚未登入';$('.notice').textContent='';$('.notice').hidden=true;
@@ -347,12 +349,13 @@ if(transport){
     $('#auth-status').textContent='已使用 Google 帳號登入';$('#site-entry').hidden=false;
     const companyLink=$('#site-company');
     companyLink.setAttribute('target','_blank');
-    companyLink.textContent='返回森捷官網（另開分頁）';
+    companyLink.textContent='返回森林人官網（另開分頁）';
     $('#site-entry').addEventListener('click',event=>{if(saving||importBusy){event.preventDefault();notify('請等待目前保存完成後再返回。');}});
     refresh().then(()=>document.querySelector('[data-connection="sheets"]').textContent=loaded?'已讀取 Google 資料':'讀取失敗');
   }
 }else if(document.documentElement){
   document.documentElement.dataset.auth='demo';
+  $('.mode').textContent='本地示範 · 未連線';
   $('.notice').hidden=false;$('.notice').textContent='全部使用虛構範例。修改僅保留於本次頁面，重新整理即還原。';
 }
 

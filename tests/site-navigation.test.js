@@ -79,3 +79,31 @@ test('從登入後側邊欄直接往返對話與名片，不重新載入、登�
  assert.equal(page.calls.length,calls);
  assert.equal(page.nodes.get('site-company').getAttribute('target'),'_blank');
 });
+
+test('未登入的正式入口不顯示工作模組，也不從深連結或點擊進入',async()=>{
+ const popupTransport={
+  kind:'redirect',
+  onConnectionChange(listener){listener({connected:false,session:null});}
+ };
+ const page=await mountApp(createFakeGoogle(),{hash:'#cards',popupTransport});
+ assert.equal(page.context.document.documentElement.dataset.auth,'signed-out');
+ assert.equal(page.nodes.get('auth-status').textContent,'尚未登入');
+ assert.equal(page.nodes.get('auth-panel').hidden,false);
+ assert.equal(page.nodes.get('site-login').hidden,false);
+ assert.equal(page.nodes.get('workspace-home').hidden,true);
+ for(const view of ['cards','inbox','followups','connections','conversations']){
+  await page.setHash('#'+view);
+  await page.navigate(view);
+  assert.deepEqual(visible(page),['home']);
+  assert.equal(page.nodes.get('module-switch').hidden,true);
+ }
+ assert.equal(page.nodes.get('card-grid').innerHTML,'');
+ assert.equal(page.demoNodes.get('[data-demo-content]').innerHTML,'');
+ assert.deepEqual(page.calls,[]);
+});
+
+test('Google 已授權工作頁仍從原入口顯示工作模組',async()=>{
+ const page=await pageAt();
+ assert.equal(page.context.document.documentElement.dataset.auth,'signed-in');
+ assert.equal(page.nodes.get('workspace-home').hidden,false);
+});
