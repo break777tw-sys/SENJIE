@@ -18,29 +18,3 @@ for (const button of filters) {
 for (const link of document.querySelectorAll('[data-goal-link]')) {
   link.addEventListener('click', () => filterPrograms(link.dataset.goalLink));
 }
-
-const form = document.querySelector('#inquiry-form');
-const output = document.querySelector('#inquiry-output');
-
-function previewInquiry() {
-  if (!form.reportValidity()) {
-    output.hidden = true;
-    return;
-  }
-
-  const goal = document.querySelector('#team-goal').selectedOptions[0].text;
-  const size = document.querySelector('#team-size').value;
-  const need = document.querySelector('#team-need').value.trim();
-  output.textContent = [
-    '團隊課題：' + goal,
-    size && '預計人數：' + size + ' 人',
-    need && '想改善的情境：' + need
-  ].filter(Boolean).join('\n');
-  output.hidden = false;
-}
-
-document.querySelector('#preview-inquiry').addEventListener('click', previewInquiry);
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  previewInquiry();
-});
