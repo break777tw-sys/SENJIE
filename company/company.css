@@ -164,19 +164,13 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
 }
 .cooperation-section { padding-bottom: clamp(1.6rem, 4vw, 3.1rem); }
 .cooperation-section .experience-note { margin-top: .6rem; color: var(--muted); }
-.client-groups {
-  margin-top: .85rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: start;
-}
+.client-groups { margin-top: .85rem; max-width: 38rem; }
 .client-names {
   margin: .55rem 0 0;
   padding-inline-start: 1.25rem;
 }
 @media (max-width: 43rem) {
-  .experience-cases, .client-groups { grid-template-columns: minmax(0, 1fr); }
+  .experience-cases { grid-template-columns: minmax(0, 1fr); }
 }
 
 .experience-jumps {
@@ -247,7 +241,7 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
 .topic-card { min-width: 0; }
 .topic-fields { display: block; }
 .topic-fields div + div { margin-top: .65rem; }
-.topic-fields dd a, .case-links a { color: var(--green); }
+.topic-fields dd a { color: var(--green); }
 .topic-next { margin-top: .9rem; }
 .topic-next p { margin-bottom: .75rem; color: var(--muted); }
 .disclosure {
