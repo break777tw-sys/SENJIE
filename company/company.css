@@ -310,3 +310,48 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
 @media (max-width: 22rem) {
   .need-choices { grid-template-columns: minmax(0, 1fr); }
 }
+
+.partner-logo-group { margin-top: clamp(1.15rem, 3vw, 1.75rem); }
+.partner-logo-group h3 { font-size: 1.05rem; }
+.partner-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .65rem;
+  list-style: none;
+  margin: .65rem 0 0;
+  padding: 0;
+}
+.partner-logo-tile {
+  display: grid;
+  min-width: 0;
+  min-height: 5rem;
+  place-items: center;
+  gap: .35rem;
+  padding: .65rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+}
+.partner-logo-tile img {
+  display: block;
+  width: 100%;
+  height: 3.15rem;
+  max-width: 9rem;
+  object-fit: contain;
+}
+.partner-logo-tile > span { font-size: .85rem; }
+@media (max-width: 59rem) {
+  .partner-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 43rem) {
+  .partner-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.partner-logo-tile.partner-logo-dark img {
+  box-sizing: border-box;
+  padding: .3rem;
+  border-radius: .3rem;
+  background: #19382f;
+}
