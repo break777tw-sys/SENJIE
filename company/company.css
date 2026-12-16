@@ -298,3 +298,8 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
 @media (max-width: 43rem) {
   .company-details-layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 }
+
+
+.water-activity-photo { margin: .8rem 0 0; }
+.water-activity-photo img { display: block; width: 100%; height: auto; border-radius: .55rem; }
+.water-activity-photo figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
