@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>森林人探索顧問有限公司</title>
-  <link rel="stylesheet" href="company.css?v=958223a2244c">
-  <script type="module" src="company.js?v=e3faccc920f8"></script>
+  <link rel="stylesheet" href="company.css?v=263633845379">
+  <script type="module" src="company.js?v=9ef340db97da"></script>
 </head>
 <body>
   <a class="skip" href="#content">跳到主要內容</a>
@@ -31,7 +31,7 @@
           <h1>一起到戶外，<br>練習更好的合作。</h1>
           <p class="hero-description">森林人探索顧問有限公司為企業團隊提供探索顧問服務。我們從你遇到的團隊課題出發，透過戶外體驗與引導，陪你找出能帶回工作現場的做法。</p>
           <div class="hero-actions">
-            <a class="button primary" href="#programs">從團隊課題找課程</a>
+            <a class="button primary" href="#programs">從需求找課程</a>
             <a class="button secondary" href="#activity-media">直接看活動形式</a>
           </div>
         </div>
@@ -48,124 +48,201 @@
     <section class="section shell" id="programs" aria-labelledby="programs-title">
       <div class="section-intro">
         <p class="kind">課程主題</p>
-        <h2 id="programs-title">團隊現在想一起練習什麼？</h2>
-        <p>先從一個團隊情境出發，看看合適的課程主題。</p>
+        <h2 id="programs-title">你希望透過課程處理什麼？</h2>
+        <p>先選一個較接近的對象，再看看你希望練習的課題。</p>
       </div>
-      <fieldset class="scenario-choices">
-        <legend class="visually-hidden">選一個團隊情境</legend>
-        <label class="scenario-choice">
-          <input type="radio" name="team-goal" value="trust" data-goal-label="建立信任">
-          <span><strong>建立信任</strong><span>新成員加入，想先熟悉彼此。</span></span>
-        </label>
-        <label class="scenario-choice">
-          <input type="radio" name="team-goal" value="communication" data-goal-label="練習溝通">
-          <span><strong>練習溝通</strong><span>討論常各說各話，想把話說清楚。</span></span>
-        </label>
-        <label class="scenario-choice">
-          <input type="radio" name="team-goal" value="collaboration" data-goal-label="提升協作">
-          <span><strong>提升協作</strong><span>目標知道了，分工卻接不起來。</span></span>
-        </label>
+      <fieldset class="scenario-choices audience-choices">
+        <legend>課程對象</legend>
+        <label class="scenario-choice"><input type="radio" name="course-audience" value="enterprise" checked><strong>企業與團隊</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-audience" value="school-family"><strong>校園與親子</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-audience" value="professional"><strong>戶外帶領培訓</strong></label>
       </fieldset>
-      <p id="program-count" class="results" role="status">選一個較接近的情境，看看可以從哪些主題開始。</p>
-      <div class="topic-grid" id="team-topics" aria-label="團隊課程主題">
-        <article class="card topic-card" data-topic-goal="trust" hidden>
+      <fieldset class="scenario-choices need-choices" data-need-group="enterprise">
+        <legend>企業與團隊的需求</legend>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="trust" data-topic="t01" data-label="信任與團隊建立"><strong>信任與團隊建立</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="culture" data-topic="t02" data-label="共識與團隊文化"><strong>共識與團隊文化</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="generations" data-topic="t03" data-label="跨世代理解"><strong>跨世代理解</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="communication" data-topic="t04" data-label="溝通與領導"><strong>溝通與領導</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="collaboration" data-topic="t05" data-label="分工與當責"><strong>分工與當責</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="resilience" data-topic="t06" data-label="變動與團隊韌性"><strong>變動與團隊韌性</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="growth" data-topic="t07" data-label="嘗試與成長思維"><strong>嘗試與成長思維</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-enterprise" value="speaking-up" data-topic="t10" data-label="心理安全與開放對話"><strong>心理安全與開放對話</strong></label>
+      </fieldset>
+      <fieldset class="scenario-choices need-choices" id="other-topics" data-need-group="school-family" hidden disabled>
+        <legend>校園與親子的需求</legend>
+        <label class="scenario-choice"><input type="radio" name="course-need-school-family" value="sel" data-topic="t08" data-label="感受表達與班級合作"><strong>感受表達與班級合作</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-school-family" value="self-exploration" data-topic="t11" data-label="自我探索與未來方向"><strong>自我探索與未來方向</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-school-family" value="family" data-topic="t12" data-label="親子互動與共同體驗"><strong>親子互動與共同體驗</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-school-family" value="environment" data-topic="t09" data-label="自然觀察與環境學習"><strong>自然觀察與環境學習</strong></label>
+      </fieldset>
+      <fieldset class="scenario-choices need-choices" data-need-group="professional" hidden disabled>
+        <legend>戶外帶領培訓的需求</legend>
+        <label class="scenario-choice"><input type="radio" name="course-need-professional" value="facilitation" data-topic="p01" data-label="活動帶領與反思引導"><strong>活動帶領與反思引導</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-professional" value="ropes-professional" data-topic="p02" data-label="繩索場地指導與技術"><strong>繩索場地指導與技術</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-professional" value="tree-professional" data-topic="p03" data-label="攀樹技能與證照方向"><strong>攀樹技能與證照方向</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-professional" value="stream-professional" data-topic="p04" data-label="溯溪技能與證照方向"><strong>溯溪技能與證照方向</strong></label>
+        <label class="scenario-choice"><input type="radio" name="course-need-professional" value="orienteering-professional" data-topic="p05" data-label="定向越野培訓"><strong>定向越野培訓</strong></label>
+      </fieldset>
+      <p id="program-count" class="results" role="status">選一個較接近的需求，看看可以討論的課程方向。</p>
+      <div class="topic-grid" id="team-topics">
+        <article class="card topic-card" id="topic-t01" data-course-topic="t01" hidden>
           <p class="kind">企業團隊</p>
           <h3>團隊建立與共識課程</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>新成員加入，或團隊正要形成共同方向。</dd></div>
             <div><dt>練習焦點</dt><dd>認識彼此，討論共同目標與合作約定。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a></dd></div>
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card" data-topic-goal="trust" hidden>
+        <article class="card topic-card" id="topic-t02" data-course-topic="t02" hidden>
           <p class="kind">企業團隊</p>
           <h3>團隊文化建立</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>想把團隊重視的價值，落實在每天一起做事的方式。</dd></div>
             <div><dt>練習焦點</dt><dd>討論團隊價值、合作規範與日常做法。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card" data-topic-goal="communication" hidden>
+        <article class="card topic-card" id="topic-t03" data-course-topic="t03" hidden>
           <p class="kind">企業團隊</p>
           <h3>組織跨世代溝通</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>不同世代或工作習慣，讓討論容易出現理解落差。</dd></div>
             <div><dt>練習焦點</dt><dd>理解差異、澄清訊息，練習形成共識。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card" data-topic-goal="communication" hidden>
+        <article class="card topic-card" id="topic-t04" data-course-topic="t04" hidden>
           <p class="kind">企業團隊</p>
           <h3>團隊溝通與領導</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>訊息容易被誤解，或帶領討論時各說各話。</dd></div>
             <div><dt>練習焦點</dt><dd>練習表達、傾聽、提問澄清與回饋。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card" data-topic-goal="collaboration" hidden>
+        <article class="card topic-card" id="topic-t05" data-course-topic="t05" hidden>
           <p class="kind">企業團隊</p>
           <h3>當責</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>目標已經清楚，分工與任務交接卻接不起來。</dd></div>
             <div><dt>練習焦點</dt><dd>說清責任、分配角色，練習任務接續。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card" data-topic-goal="collaboration" hidden>
+        <article class="card topic-card" id="topic-t06" data-course-topic="t06" hidden>
           <p class="kind">企業團隊</p>
           <h3>團隊韌性</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>面對變動或挑戰，希望一起調整做法。</dd></div>
             <div><dt>練習焦點</dt><dd>討論團隊如何回應挑戰、互相支持與調整。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m03">戶外探索</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m03">戶外探索</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card" data-topic-goal="collaboration" hidden>
+        <article class="card topic-card" id="topic-t07" data-course-topic="t07" hidden>
           <p class="kind">企業團隊</p>
           <h3>成長型組織思維</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>希望團隊願意嘗試，也能把經驗轉成下一步。</dd></div>
             <div><dt>練習焦點</dt><dd>回看嘗試、討論回饋，整理下一次可調整的做法。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
           </dl>
         </article>
-      </div>
-      <div class="topic-next" id="topic-next" hidden>
-        <p>同一主題可搭配不同活動媒材，實際安排依對象、場域與團隊需求討論。</p>
-        <a class="button primary" href="#inquiry">聊聊這個課程方向</a>
-      </div>
-      <details class="disclosure" id="other-topics">
-        <summary>校園與環境主題</summary>
-        <div class="topic-grid">
-          <article class="card topic-card">
+        <article class="card topic-card" id="topic-t10" data-course-topic="t10" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>心理安全與開放對話</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>有疑問卻不敢提，擔心犯錯或被責備，想讓團隊更願意交流。</dd></div>
+            <div><dt>練習焦點</dt><dd>練習提問、傾聽與回應不同觀點，從嘗試與錯誤中整理可調整的做法。</dd></div>
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-t08" data-course-topic="t08" hidden>
           <p class="kind">校園與團體</p>
           <h3>SEL與班級合作</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>班級或學生團體需要練習理解自己與他人。</dd></div>
             <div><dt>練習焦點</dt><dd>辨識感受、理解他人，練習共同合作。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
           </dl>
         </article>
-        <article class="card topic-card">
+        <article class="card topic-card" id="topic-t11" data-course-topic="t11" hidden>
+          <p class="kind">學生與團體</p>
+          <h3>自我探索與未來方向</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>想更了解自己的特質、能力與目標，思考下一步可以怎麼走。</dd></div>
+            <div><dt>練習焦點</dt><dd>盤點自己的背景與能力，透過體驗與回顧，整理未來想嘗試的方向。</dd></div>
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m03">戶外探索</a></dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-t12" data-course-topic="t12" hidden>
+          <p class="kind">親子與家庭團體</p>
+          <h3>親子互動與共同體驗</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>希望親子一起參與、互相合作，在共同體驗中多一些交流。</dd></div>
+            <div><dt>練習焦點</dt><dd>一起完成任務、聆聽彼此想法，回顧互相支持與合作的經驗。</dd></div>
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a>、<a href="#media-m03">戶外探索</a></dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-t09" data-course-topic="t09" hidden>
           <p class="kind">校園與團體</p>
           <h3>環境教育主題課程</h3>
           <dl class="topic-fields">
             <div><dt>適合情境</dt><dd>希望把自然觀察與環境議題放進體驗課程。</dd></div>
             <div><dt>練習焦點</dt><dd>觀察、體驗與討論人和環境的關係。</dd></div>
-            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m03">戶外探索</a></dd></div>
-            
+            <div><dt>可討論的活動形式</dt><dd><a href="#media-m03">戶外探索</a></dd></div>
           </dl>
         </article>
-        </div>
-      </details>
+        <article class="card topic-card" id="topic-p01" data-course-topic="p01" hidden>
+          <p class="kind">戶外帶領與教育工作者</p>
+          <h3>探索教育引導</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>正在帶活動，希望把提問、觀察與課後回顧帶得更清楚。</dd></div>
+            <div><dt>練習焦點</dt><dd>從既有帶領經驗出發，討論體驗活動與反思引導的學習方向。</dd></div>
+            <div><dt>可討論的培訓方向</dt><dd>探索教育引導</dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-p02" data-course-topic="p02" hidden>
+          <p class="kind">戶外帶領與教育工作者</p>
+          <h3>繩索場地指導與技術工作坊</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>想學習繩索場地的指導，或尋找適合自己的繩索技術工作坊。</dd></div>
+            <div><dt>練習焦點</dt><dd>依目前經驗、場地條件與學習目標，討論指導或技術工作坊的內容。</dd></div>
+            <div><dt>可討論的培訓方向</dt><dd>繩索場地指導、繩索技術工作坊</dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-p03" data-course-topic="p03" hidden>
+          <p class="kind">戶外帶領與教育工作者</p>
+          <h3>攀樹技能與證照相關培訓</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>想練習攀樹技能，或了解證照相關培訓的方向。</dd></div>
+            <div><dt>練習焦點</dt><dd>依經驗與學習目標，討論攀樹技能練習或證照相關班別；實際班別與內容另行確認。</dd></div>
+            <div><dt>可討論的培訓方向</dt><dd>攀樹技能相關培訓、攀樹證照相關培訓</dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-p04" data-course-topic="p04" hidden>
+          <p class="kind">戶外帶領與教育工作者</p>
+          <h3>溯溪技能與證照相關培訓</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>想練習溯溪技能，或了解證照相關培訓的方向。</dd></div>
+            <div><dt>練習焦點</dt><dd>依經驗與學習目標，討論溯溪技能練習或證照相關班別；實際班別與內容另行確認。</dd></div>
+            <div><dt>可討論的培訓方向</dt><dd>溯溪技能相關培訓、溯溪證照相關培訓</dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" id="topic-p05" data-course-topic="p05" hidden>
+          <p class="kind">戶外帶領與教育工作者</p>
+          <h3>定向越野培訓</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>想了解定向越野，尋找可以融入活動的學習方向。</dd></div>
+            <div><dt>練習焦點</dt><dd>依參與經驗與活動目的，討論適合的定向越野培訓內容。</dd></div>
+            <div><dt>可討論的培訓方向</dt><dd>定向越野</dd></div>
+          </dl>
+        </article>
+      </div>
+      <div class="topic-next" id="topic-next" hidden>
+        <p>實際課程與活動形式，依參與對象、團隊需求與場地條件一起討論。</p>
+        <a class="button primary" href="#inquiry">聊聊這個課程方向</a>
+      </div>
     </section>
 
     <div class="media-band">

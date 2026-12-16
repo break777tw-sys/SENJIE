@@ -303,3 +303,17 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
 .water-activity-photo { margin: .8rem 0 0; }
 .water-activity-photo img { display: block; width: 100%; height: auto; border-radius: .55rem; }
 .water-activity-photo figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
+
+/* Course finder */
+.audience-choices legend, .need-choices legend { font-weight: 700; margin-bottom: .5rem; }
+.audience-choices .scenario-choice, .need-choices .scenario-choice { align-items: center; }
+.audience-choices .scenario-choice input, .need-choices .scenario-choice input { margin-block-start: 0; }
+.need-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#team-topics { grid-template-columns: minmax(0, 46rem); }
+#topic-next { max-width: 46rem; }
+@media (max-width: 43rem) {
+  .need-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 22rem) {
+  .need-choices { grid-template-columns: minmax(0, 1fr); }
+}
