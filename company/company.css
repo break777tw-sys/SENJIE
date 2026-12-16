@@ -277,27 +277,20 @@ output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white
   .disclosure-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.company-details-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, .46fr);
-  gap: clamp(1.5rem, 5vw, 3.8rem);
-  align-items: start;
-}
 #company-details {
   padding-top: clamp(1.8rem, 4vw, 3.25rem);
   border-top: 1px solid var(--line);
 }
 .company-value {
+  max-width: 46rem;
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--line);
+  border-inline-start: .25rem solid var(--green);
   border-radius: .55rem;
-  background: var(--soft);
+  background: var(--white);
 }
 .company-value h3 { font-size: .95rem; color: var(--muted); }
 .company-value p { margin-top: .35rem; font-size: 1.45rem; font-weight: 750; }
-@media (max-width: 43rem) {
-  .company-details-layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-}
 
 
 .water-activity-photo { margin: .8rem 0 0; }
