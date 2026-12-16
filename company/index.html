@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>森林人探索顧問有限公司｜官網預覽</title>
-  <link rel="stylesheet" href="company.css?v=f2003e7ac3">
-  <script type="module" src="company.js?v=9ad0cd2ddd"></script>
+  <title>森林人探索顧問有限公司</title>
+  <link rel="stylesheet" href="company.css?v=5f65884d4fd1">
+  <script type="module" src="company.js?v=e3faccc920f8"></script>
 </head>
 <body>
   <a class="skip" href="#content">跳到主要內容</a>
@@ -15,7 +14,9 @@
       <a class="wordmark brand-identity" href="#content"><img class="brand-logo" src="branding/forestpeople-official-logo.png" alt="" width="416" height="452"><span>森林人探索顧問有限公司</span></a>
       <nav aria-label="官網導覽">
         <a href="#about">關於森林人</a>
-        <a href="#programs">活動與課程</a>
+        <a href="#programs">課程主題</a>
+        <a href="#activity-media">活動形式</a>
+        <a href="#experience">服務經驗</a>
         <a href="#guide">規劃指南</a>
         <a href="#venue-booking">繩索場地預約</a>
         <a href="#inquiry">合作洽詢</a>
@@ -27,10 +28,12 @@
     <section class="hero">
       <div class="shell hero-inner">
         <div>
-          <p class="preview">官網初版預覽<br>配色為示意。案例待確認。</p>
           <h1>一起到戶外，<br>練習更好的合作。</h1>
           <p class="hero-description">森林人探索顧問有限公司為企業團隊提供探索顧問服務。我們從你遇到的團隊課題出發，透過戶外體驗與引導，陪你找出能帶回工作現場的做法。</p>
-          <a class="button primary" href="#programs">找團隊方案 <span aria-hidden="true">↓</span></a>
+          <div class="hero-actions">
+            <a class="button primary" href="#programs">從團隊課題找課程</a>
+            <a class="button secondary" href="#activity-media">直接看活動形式</a>
+          </div>
         </div>
         <aside class="hero-prompt" aria-label="從團隊課題出發">
           <p>最近，團隊想一起練習什麼？</p>
@@ -38,63 +41,184 @@
           <a href="#programs" data-goal-link="communication">說清楚、聽明白 <span aria-hidden="true">↗</span></a>
           <a href="#programs" data-goal-link="collaboration">把分工接起來 <span aria-hidden="true">↗</span></a>
         </aside>
-        <figure class="hero-photo"><img src="photos/team-balance.jpg" alt="團隊成員在林間互相協助跨越木樑"></figure>
+        <figure class="hero-photo"><img src="photos/team-balance-ai-face-web-v1.jpg" alt="團隊成員在林間互相協助跨越木樑，人物臉部經 AI 調整" width="1480" height="833"></figure>
       </div>
     </section>
 
-    <section class="section shell" id="programs">
+    <section class="section shell" id="programs" aria-labelledby="programs-title">
       <div class="section-intro">
-        <h2>活動與課程</h2>
+        <p class="kind">課程主題</p>
+        <h2 id="programs-title">團隊現在想一起練習什麼？</h2>
+        <p>先從一個團隊情境出發，看看合適的課程主題。</p>
       </div>
-      <section class="content-group" aria-labelledby="service-directions">
-        <h3 id="service-directions">服務方向</h3>
-        <ul class="content-grid services-grid">
-          <li class="card"><h4>企業團隊與組織培訓</h4><p>從團隊文化、溝通與協作課題出發，結合體驗任務與引導回顧，討論可帶回工作現場的做法。</p></li>
-          <li class="card"><h4>學校與團體體驗教育</h4><p>依學習目標及參與需要，規劃團隊活動、繩索挑戰、攀樹與戶外體驗。</p></li>
-          <li class="card"><h4>戶外專業人才培育</h4><p>提供戶外活動、繩索技術與探索教育相關的培訓及工作坊。實際課程依需求討論。</p></li>
-        </ul>
-      </section>
-      <p class="program-note">選一個團隊目標，看看適合的活動或課程方向。以下為方案架構示例，正式方案名稱和價格待確認。</p>
-      <div class="filters" role="group" aria-label="依團隊目標篩選">
-        <button type="button" data-goal="all" aria-pressed="true">全部</button>
-        <button type="button" data-goal="trust" aria-pressed="false">建立信任</button>
-        <button type="button" data-goal="communication" aria-pressed="false">練習溝通</button>
-        <button type="button" data-goal="collaboration" aria-pressed="false">提升協作</button>
-      </div>
-      <p class="results" id="program-count" role="status">顯示 3 個方案方向</p>
-      <div class="cards">
-        <article class="card" data-goals="trust">
-          <img class="program-photo" src="photos/ropes-course.jpg?v=bf5dc9f6" alt="參與者在高空繩索場地練習，人物影像經匿名處理" width="1672" height="941" loading="lazy">
-          <p class="kind">活動</p>
-          <h3>戶外團隊體驗</h3>
-          <dl>
-            <dt>適合課題</dt><dd>團隊剛成形，或成員還不熟悉彼此的做事方式。</dd>
-            <dt>帶走什麼</dt><dd>從共同挑戰中認識彼此，討論如何互相支持。</dd>
-            <dt>模組</dt><dd>團隊破冰、信任任務、引導回顧。</dd>
+      <fieldset class="scenario-choices">
+        <legend class="visually-hidden">選一個團隊情境</legend>
+        <label class="scenario-choice">
+          <input type="radio" name="team-goal" value="trust" data-goal-label="建立信任">
+          <span><strong>建立信任</strong><span>新成員加入，想先熟悉彼此。</span></span>
+        </label>
+        <label class="scenario-choice">
+          <input type="radio" name="team-goal" value="communication" data-goal-label="練習溝通">
+          <span><strong>練習溝通</strong><span>討論常各說各話，想把話說清楚。</span></span>
+        </label>
+        <label class="scenario-choice">
+          <input type="radio" name="team-goal" value="collaboration" data-goal-label="提升協作">
+          <span><strong>提升協作</strong><span>目標知道了，分工卻接不起來。</span></span>
+        </label>
+      </fieldset>
+      <p id="program-count" class="results" role="status">選一個較接近的情境，看看可以從哪些主題開始。</p>
+      <div class="topic-grid" id="team-topics" aria-label="團隊課程主題">
+        <article class="card topic-card" data-topic-goal="trust" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>團隊建立與共識課程</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>新成員加入，或團隊正要形成共同方向。</dd></div>
+            <div><dt>練習焦點</dt><dd>認識彼此，討論共同目標與合作約定。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a></dd></div>
+            <div><dt>相關服務經驗</dt><dd><a href="#case-exp-04">團隊建立經驗：漢微科技</a></dd></div>
           </dl>
         </article>
-        <article class="card" data-goals="communication">
-          <img class="program-photo" src="photos/collaboration-task.jpg" alt="小組蹲在地面一起討論並解決任務" loading="lazy">
-          <p class="kind">課程</p>
-          <h3>團隊溝通練習</h3>
-          <dl>
-            <dt>適合課題</dt><dd>訊息常被誤解、討論各說各話，或需求沒有說清楚。</dd>
-            <dt>帶走什麼</dt><dd>練習說清楚需求、聽懂不同觀點，並確認彼此理解一致。</dd>
-            <dt>模組</dt><dd>表達與傾聽、提問澄清、回饋練習。</dd>
+        <article class="card topic-card" data-topic-goal="trust" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>團隊文化建立</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>想把團隊重視的價值，落實在每天一起做事的方式。</dd></div>
+            <div><dt>練習焦點</dt><dd>討論團隊價值、合作規範與日常做法。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+            
           </dl>
         </article>
-        <article class="card" data-goals="collaboration">
-          <img class="program-photo" src="photos/team-balance.jpg" alt="團隊成員在林間互相協助跨越木樑" loading="lazy">
-          <p class="kind">課程</p>
-          <h3>團隊分工與協作挑戰</h3>
-          <dl>
-            <dt>適合課題</dt><dd>目標一致卻分工不清、工作接不上，或遇到變動時無法一起調整。</dd>
-            <dt>帶走什麼</dt><dd>練習分配角色、接續任務，遇到變動時共同調整做法。</dd>
-            <dt>模組</dt><dd>分工任務、資源配置、流程回顧。</dd>
+        <article class="card topic-card" data-topic-goal="communication" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>組織跨世代溝通</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>不同世代或工作習慣，讓討論容易出現理解落差。</dd></div>
+            <div><dt>練習焦點</dt><dd>理解差異、澄清訊息，練習形成共識。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+            <div><dt>相關服務經驗</dt><dd><a href="#case-exp-07">禮黛暨黛莉貝爾｜團隊共識與跨世代溝通</a></dd></div>
+          </dl>
+        </article>
+        <article class="card topic-card" data-topic-goal="communication" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>團隊溝通與領導</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>訊息容易被誤解，或帶領討論時各說各話。</dd></div>
+            <div><dt>練習焦點</dt><dd>練習表達、傾聽、提問澄清與回饋。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+            
+          </dl>
+        </article>
+        <article class="card topic-card" data-topic-goal="collaboration" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>當責</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>目標已經清楚，分工與任務交接卻接不起來。</dd></div>
+            <div><dt>練習焦點</dt><dd>說清責任、分配角色，練習任務接續。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m02">繩索挑戰</a></dd></div>
+            
+          </dl>
+        </article>
+        <article class="card topic-card" data-topic-goal="collaboration" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>團隊韌性</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>面對變動或挑戰，希望一起調整做法。</dd></div>
+            <div><dt>練習焦點</dt><dd>討論團隊如何回應挑戰、互相支持與調整。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a>、<a href="#media-m03">戶外探索</a></dd></div>
+            
+          </dl>
+        </article>
+        <article class="card topic-card" data-topic-goal="collaboration" hidden>
+          <p class="kind">企業團隊</p>
+          <h3>成長型組織思維</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>希望團隊願意嘗試，也能把經驗轉成下一步。</dd></div>
+            <div><dt>練習焦點</dt><dd>回看嘗試、討論回饋，整理下一次可調整的做法。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+            
           </dl>
         </article>
       </div>
+      <div class="topic-next" id="topic-next" hidden>
+        <p>同一主題可搭配不同活動媒材，實際安排依對象、場域與團隊需求討論。</p>
+        <a class="button primary" href="#inquiry">聊聊這個課程方向</a>
+      </div>
+      <details class="disclosure" id="other-topics">
+        <summary>校園與環境主題</summary>
+        <div class="topic-grid">
+          <article class="card topic-card">
+          <p class="kind">校園與團體</p>
+          <h3>SEL與班級合作</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>班級或學生團體需要練習理解自己與他人。</dd></div>
+            <div><dt>練習焦點</dt><dd>辨識感受、理解他人，練習共同合作。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m01">平面團隊任務</a></dd></div>
+            
+          </dl>
+        </article>
+        <article class="card topic-card">
+          <p class="kind">校園與團體</p>
+          <h3>環境教育主題課程</h3>
+          <dl class="topic-fields">
+            <div><dt>適合情境</dt><dd>希望把自然觀察與環境議題放進體驗課程。</dd></div>
+            <div><dt>練習焦點</dt><dd>觀察、體驗與討論人和環境的關係。</dd></div>
+            <div><dt>可討論的活動媒材</dt><dd><a href="#media-m03">戶外探索</a></dd></div>
+            
+          </dl>
+        </article>
+        </div>
+      </details>
     </section>
+
+    <div class="media-band">
+      <section class="section shell" id="activity-media" aria-labelledby="activity-title">
+        <div class="section-intro" id="service-catalog">
+          <p class="kind">活動形式</p>
+          <h2 id="activity-title">想用什麼活動來體驗？</h2>
+          <p>已經有想進行的活動，也可以從這裡開始。再一起討論要練習的課程主題。</p>
+        </div>
+        <div class="disclosure-grid">
+          <details class="disclosure" id="media-m01">
+          <summary>平面團隊任務</summary>
+          <p>透過平面任務、情境練習與團體互動進行體驗。</p>
+          <ul class="service-items"><li>平面團隊活動</li></ul>
+          
+          
+        </details>
+        <details class="disclosure" id="media-m02">
+          <summary>繩索挑戰</summary>
+          <p>依參與者與場地條件，選擇適合的繩索挑戰元素。</p>
+          <ul class="service-items"><li>高低空繩索挑戰</li><li>走繩</li><li>垂降</li><li>溜索</li><li>攀樹</li><li>攀岩</li></ul>
+          <p class="case-links">相關服務經驗<br><a href="#case-exp-01">繩索課程：南附</a>、<a href="#case-exp-06">繩索課程：臺東專科</a></p>
+          <img class="media-photo" src="photos/ropes-course.jpg?v=bf5dc9f6" alt="高空繩索活動示意，人物影像經匿名處理" width="1672" height="941" loading="lazy">
+        </details>
+        <details class="disclosure" id="media-m03">
+          <summary>戶外探索</summary>
+          <p>以戶外場域與任務作為體驗媒材，再依課程目標安排引導。</p>
+          <ul class="service-items"><li>登山</li><li>溯溪</li><li>峽谷探險</li><li>定向越野</li></ul>
+          <p class="case-links">相關服務經驗<br><a href="#case-exp-03">親子定向越野：台積電</a></p>
+          
+        </details>
+        <details class="disclosure" id="media-m04">
+          <summary>水域活動</summary>
+          <p>獨木舟與SUP可依團體需求討論活動或相關培訓，安排依場地與參與條件確認。</p>
+          <ul class="service-items"><li>獨木舟</li><li>SUP</li></ul>
+          
+          
+        </details>
+        </div>
+        <details class="disclosure activity-extra" id="course-formats">
+          <summary>課程可以怎麼安排？</summary>
+          <p>可依需求討論校園課程、多天數或跨場域的安排。</p>
+          <ul class="service-items"><li>校園探索課程</li><li>戶外多天數引導課程</li><li>團隊陸海空冒險力</li></ul>
+        </details>
+        <details class="disclosure activity-extra" id="training">
+          <summary>戶外專業人才培育</summary>
+          <p>給戶外帶領與探索教育工作者的培訓方向，實際班別與內容另行討論。</p>
+          <ul class="service-items"><li>探索教育引導</li><li>繩索場地指導</li><li>繩索技術工作坊</li><li>攀樹與溯溪相關培訓</li><li>定向越野</li><li>野外急救相關培訓</li></ul>
+        </details>
+      </section>
+    </div>
 
     <div class="soft-section">
       <section class="section shell" id="about" aria-labelledby="about-title">
@@ -107,6 +231,14 @@
           <section><h3>森林人名字的意義</h3><p>「樹人」是我們對教育者角色的理解。森林裡有不同的樹種，彼此依附、共同成長。森林人也由不同專長的夥伴組成，透過多元觀點與合作，持續讓課程進化。</p></section>
           <section><h3>我們為何投入探索教育</h3><p>我們希望讓人們透過真實的參與，練習表達、聆聽、合作與選擇。課程保留回顧與再次嘗試的時間，讓參與者把活動中的發現，整理成回到生活、班級或職場可以嘗試的行動。</p></section>
         </div>
+        <section class="content-group method-section" aria-labelledby="methods-title">
+          <div>
+            <h3 id="methods-title">我們怎麼帶領課程</h3>
+            <p>從任務體驗、提問與回顧，整理一個可以帶回生活或工作現場練習的做法。</p>
+            <ul class="service-items"><li>體驗教育與反思引導</li><li>遊戲化學習</li><li>教室高冒險</li></ul>
+          </div>
+          <img src="photos/collaboration-task-ai-face-v1.jpg" alt="小組蹲在地面一起討論並解決任務，人物臉部經 AI 調整" width="1448" height="1086" loading="lazy">
+        </section>
         <section class="content-group" aria-labelledby="values-title">
           <h3 id="values-title">我們重視的事</h3>
           <ul class="content-grid values-grid">
@@ -121,19 +253,73 @@
 
 
     <section class="section shell" aria-labelledby="field-photos">
-      <div class="section-intro"><h2 id="field-photos">活動現場</h2></div>
+      <div class="section-intro"><h2 id="field-photos">活動現場</h2><p>為保護參與者隱私，部分參與者臉部經 AI 調整。</p></div>
       <div class="field-gallery">
-        <figure><img src="photos/stream-briefing.jpg" alt="團隊戴著頭盔，在溪中聽取引導"></figure>
-        <figure><img src="photos/group-reflection.jpg" alt="參與者分組交流和傾聽"></figure>
+        <figure><img src="photos/stream-briefing.jpg" alt="團隊戴著頭盔，在溪中聽取引導" width="1200" height="1600"></figure>
+        <figure><img src="photos/group-reflection-ai-face-v1.jpg" alt="參與者分組交流和傾聽，人物臉部經 AI 調整" width="1448" height="1086"></figure>
       </div>
     </section>
 
-    <section class="section shell" aria-labelledby="cases-title">
+    <section class="section shell" id="experience" aria-labelledby="experience-title">
       <div class="section-intro">
-        <h2 id="cases-title">案例</h2>
-        <p>從團隊一開始遇到的難題談起，先看摘要，再閱讀活動中觀察到的具體行為。</p>
-        <p class="pending">匿名案例待確認公開範圍後加入。</p>
+        <h2 id="experience-title">從服務經驗看看課程的樣子</h2>
+        <p>從企業新人培訓、跨世代溝通，到校園探索與親子體驗，讓不同團隊在活動中交流與學習。</p>
+        <p class="experience-note">以下為團隊成員歷年服務與課程合作經驗，包含成員於不同單位任職期間的參與。</p>
+        <nav class="experience-jumps" aria-label="服務經驗相關連結">
+          <a href="#programs">查看課程主題</a>
+          <a href="#activity-media">查看活動形式</a>
+          <a href="#clients">查看合作足跡</a>
+        </nav>
       </div>
+      <ul class="experience-cases" aria-label="精選服務經驗">
+        <li class="card" id="case-exp-07" tabindex="-1">
+          <p class="experience-meta">2025年3月4日 · 跨世代溝通</p>
+          <h3>團隊共識與跨世代溝通</h3>
+          <p class="experience-client">禮黛暨黛莉貝爾</p>
+          <p>從世代差異、溝通模式到情境挑戰與回顧，帶領團隊進行跨世代溝通與共識練習。</p>
+        </li>
+        <li class="card" id="case-exp-04" tabindex="-1">
+          <p class="experience-meta">2019年 · 團隊建立</p>
+          <h3>團隊建立課程</h3>
+          <p class="experience-client">漢微科技</p>
+          <p>參與團隊建立課程的講師與帶領工作。</p>
+        </li>
+      </ul>
+      <details class="disclosure" id="more-cases">
+        <summary>更多歷年服務經驗</summary>
+        <ul class="experience-cases" aria-label="更多歷年服務經驗">
+        <li class="card" id="case-exp-01" tabindex="-1">
+          <p class="experience-meta">2011年起 · 校園探索</p>
+          <h3>校園探索教育與繩索課程</h3>
+          <p class="experience-client">臺南大學附中探索教育園區</p>
+          <p>參與探索教育園區的課程引導與管理，累積平面、低空與高空活動帶領經驗。</p>
+        </li>
+        <li class="card" id="case-exp-02" tabindex="-1">
+          <p class="experience-meta">2014–2018 · 企業培訓</p>
+          <h3>企業新人教育訓練</h3>
+          <p class="experience-client">中國信託</p>
+          <p>參與金融部門新人教育訓練。</p>
+        </li>
+        <li class="card" id="case-exp-03" tabindex="-1">
+          <p class="experience-meta">2018年 · 親子體驗</p>
+          <h3>親子定向越野體驗</h3>
+          <p class="experience-client">台積電</p>
+          <p>參與運動園遊會中的定向越野親子體驗活動。</p>
+        </li>
+        <li class="card" id="case-exp-05" tabindex="-1">
+          <p class="experience-meta">2020年 · 公益體驗</p>
+          <h3>公益團體體驗教育</h3>
+          <p class="experience-client">羅慧夫顱顏基金會</p>
+          <p>參與基金會體驗教育活動。</p>
+        </li>
+        <li class="card" id="case-exp-06" tabindex="-1">
+          <p class="experience-meta">2020年 · 校園繩索</p>
+          <h3>繩索課程與專業協作</h3>
+          <p class="experience-client">臺東專科學校</p>
+          <p>參與繩索課程，工作涵蓋課程帶領與安全顧問協作。</p>
+        </li>
+      </ul>
+      </details>
     </section>
 
     <section class="section shell guide" id="guide">
@@ -150,7 +336,7 @@
         <h3>常見問題</h3>
         <details>
           <summary>目前只有想解決的課題，怎麼開始？</summary>
-          <p>先準備一個常見的工作情境，以及你希望團隊嘗試的改變。可以用下方的預覽表單整理。</p>
+          <p>先準備一個常見的工作情境，以及你希望團隊嘗試的改變。可以透過合作洽詢表單告訴我們。</p>
         </details>
         <details>
           <summary>規劃時要先談哪些活動條件？</summary>
@@ -182,16 +368,44 @@
         </div>
       </section>
     </div>
-    <section class="section shell" id="company-details" aria-labelledby="company-details-title">
-      <div class="section-intro">
-        <h2 id="company-details-title">公司資訊</h2>
-        <p>森林人探索顧問有限公司</p>
+    <section class="section shell cooperation-section" id="clients" aria-labelledby="clients-title">
+      <h2 id="clients-title">服務與課程合作足跡</h2>
+      <p class="experience-note">以下為團隊成員歷年服務與課程合作的單位。</p>
+      <div class="client-groups">
+        <details class="disclosure">
+          <summary>企業與組織</summary>
+          <ul class="client-names"><li>黛莉貝爾</li><li>台積電</li><li>漢微科技</li><li>台灣康寧</li><li>華東科技</li><li>華泰電子</li><li>燁聯鋼鐵</li><li>國泰世華</li><li>中國信託</li><li>台新銀行</li><li>富邦人壽</li><li>永慶房屋</li><li>台灣中油</li><li>和泰汽車</li><li>迪卡儂</li><li>老四川</li><li>台灣諾華</li><li>祥圃實業</li><li>磊山保經</li></ul>
+        </details>
+        <details class="disclosure">
+          <summary>學校與教育</summary>
+          <ul class="client-names"><li>台灣大學</li><li>成功大學</li><li>臺南大學</li><li>嘉義大學</li><li>中正大學</li><li>高雄科技大學</li><li>樹德科技大學</li><li>屏東大學</li><li>勤益科大</li><li>崑山科技大學</li><li>臺南大學附中探索教育園區</li><li>臺東專科學校</li></ul>
+        </details>
+        <details class="disclosure">
+          <summary>公共與公益</summary>
+          <ul class="client-names"><li>經濟部標準檢驗局</li><li>嘉義市政府</li><li>雲林縣政府</li><li>屏東縣政府</li><li>衛生福利部嘉南療養院</li><li>國訓中心</li><li>家扶中心</li><li>世界展望會</li><li>勵馨基金會</li><li>YMCA</li><li>美善基金會</li><li>嘉義基督教醫院</li><li>羅慧夫顱顏基金會</li></ul>
+        </details>
       </div>
-      <dl class="company-details-list">
-        <dt>統一編號</dt><dd>54080331</dd>
-        <dt>公司地址</dt><dd>709 台南市安南區安中路一段203巷18弄6號</dd>
-        <dt>公司聯絡電話</dt><dd><a href="tel:+886939554399">0939-554-399</a></dd>
-      </dl>
+      <a class="button primary experience-cta" href="#inquiry">聊聊你的團隊需求</a>
+    </section>
+
+    <section class="section shell" id="company-details" aria-labelledby="company-details-title">
+      <div class="company-details-layout">
+        <div class="company-details-main">
+          <div class="section-intro">
+            <h2 id="company-details-title">公司資訊</h2>
+            <p>森林人探索顧問有限公司</p>
+          </div>
+          <dl class="company-details-list">
+            <dt>統一編號</dt><dd>54080331</dd>
+            <dt>公司地址</dt><dd>709 台南市安南區安中路一段203巷18弄6號</dd>
+            <dt>公司聯絡電話</dt><dd><a href="tel:+886939554399">0939-554-399</a></dd>
+          </dl>
+        </div>
+        <div class="company-value">
+          <h3>核心價值</h3>
+          <p>以人為本</p>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="shell site-footer">
