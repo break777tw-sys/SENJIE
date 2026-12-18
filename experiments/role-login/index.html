@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>SENJIE｜隔離登入驗收</title><style>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>森捷｜Google 帳號登入</title><style>
 :root{font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif;color:#17372d;background:#f5f8f5}body{margin:0;padding:1.25rem;min-height:100vh;display:grid;place-items:center}main{box-sizing:border-box;width:min(100%,31rem);padding:clamp(1.25rem,5vw,2.5rem);background:#fff;border:1px solid #dce6dc;border-radius:1rem}h1{font-size:1.45rem;margin:.3rem 0 .7rem}p{line-height:1.7}button{width:100%;padding:.8rem;border:0;border-radius:.5rem;color:#fff;background:#225e46;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6}nav{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}a{color:#225e46}#status{color:#53685d;min-height:1.5rem}
 </style></head><body><main><h1 id="heading">SENJIE 隔離登入驗收</h1><p id="description">讀取合成測試資料。尚未接入公司正式資料。</p><button id="login" type="button" disabled>選擇 Google 帳號登入</button><p id="status" role="status">準備登入…</p><nav aria-label="隔離驗收入口"><a href="?entry=bookings">行政預約唯讀</a><a href="?entry=management">本人工作帳號管理</a></nav></main>
 <script type="module">
@@ -13,9 +13,17 @@ const sdk = 'https://www.gstatic.com/firebasejs/13.4.0/';
 const gateway = "https://script.google.com/macros/s/AKfycbyy0obBNIgT_P3qnCEH-G6ntV8kNfgYy47ovSJ1hopOXQMc8kDBjwm4bf0ECyi1xf9T/exec";
 const access = new URLSearchParams(location.search).get('entry') || 'bookings';
 const login = document.querySelector('#login'), status = document.querySelector('#status');
-const labels = {bookings:'行政預約唯讀驗收',management:'本人工作帳號管理驗收'};
+const labels = {bookings:'繩索場地預約｜行政唯讀查詢',management:'本人工作帳號管理驗收'};
 const heading = document.querySelector('#heading');
-if (Object.hasOwn(labels,access)) heading.textContent = labels[access];
+if (Object.hasOwn(labels,access)) {
+  heading.textContent = labels[access];
+  if (access === 'bookings') {
+    document.title = '森林人｜行政場地預約查詢';
+    document.querySelector('#description').textContent='請使用已核准的 Google 帳號登入，查詢正式場地預約。此入口僅供查閱。若從 LINE 開啟時無法登入，請改用 Safari 等外部瀏覽器開啟。';
+    document.querySelector('nav').hidden = true;
+    document.querySelector('nav').style.display = 'none';
+  }
+}
 async function setup(){
   if(location.origin!=='https://break777tw-sys.github.io'||!Object.hasOwn(labels,access)) throw new Error('ENTRY_NOT_ALLOWED');
   const [{initializeApp},authSdk]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js')]);
