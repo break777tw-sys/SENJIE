@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>森捷｜Google 帳號登入</title><style>
-:root{font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif;color:#17372d;background:#f5f8f5}body{margin:0;padding:1.25rem;min-height:100vh;display:grid;place-items:center}main{box-sizing:border-box;width:min(100%,31rem);padding:clamp(1.25rem,5vw,2.5rem);background:#fff;border:1px solid #dce6dc;border-radius:1rem}h1{font-size:1.45rem;margin:.3rem 0 .7rem}p{line-height:1.7}button{width:100%;padding:.8rem;border:0;border-radius:.5rem;color:#fff;background:#225e46;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6}nav{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}a{color:#225e46}#status{color:#53685d;min-height:1.5rem}
-</style></head><body><main><h1 id="heading">SENJIE 隔離登入驗收</h1><p id="description">讀取合成測試資料。尚未接入公司正式資料。</p><button id="login" type="button" disabled>選擇 Google 帳號登入</button><p id="status" role="status">準備登入…</p><nav aria-label="隔離驗收入口"><a href="?entry=bookings">行政預約唯讀</a><a href="?entry=management">本人工作帳號管理</a></nav></main>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>森捷｜Google 帳號登入</title><style>
+:root{font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif;color:#17372d;background:#f5f8f5}body{margin:0;padding:1.25rem;min-height:100vh;display:grid;place-items:center}main{box-sizing:border-box;width:min(100%,31rem);padding:clamp(1.25rem,5vw,2.5rem);background:#fff;border:1px solid #dce6dc;border-radius:1rem}h1{font-size:1.45rem;margin:.3rem 0 .7rem}p{line-height:1.7}button{width:100%;padding:.8rem;border:0;border-radius:.5rem;color:#fff;background:#225e46;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6}.login-options{display:grid;gap:.6rem;margin:1rem 0}#google-button{display:flex;justify-content:center;min-height:44px}#google-button[hidden],#line-notice[hidden],#copy-entry[hidden]{display:none!important}.secondary{color:#225e46;background:#edf5ef;border:1px solid #cbded0}.notice{padding:.7rem;border-radius:.5rem;background:#fff4d9;color:#704a12}.muted{font-size:.9rem;color:#52675c}nav{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}a{color:#225e46}#status{color:#53685d;min-height:1.5rem}
+</style></head><body><main><h1 id="heading">SENJIE 隔離登入驗收</h1><p id="description">讀取合成測試資料。尚未接入公司正式資料。</p><p class="notice" id="line-notice" hidden>此頁由 LINE 開啟。若 Google 無法登入，請使用 LINE 選單中的「使用外部瀏覽器開啟」（Safari／Chrome），再選擇你的 Google 帳號。</p><div class="login-options"><div id="google-button" hidden></div><button id="login" type="button" disabled>選擇 Google 帳號登入</button><button id="copy-entry" type="button" class="secondary" hidden>複製正式登入連結</button></div><p id="status" role="status">準備登入…</p><nav aria-label="隔離驗收入口"><a href="?entry=bookings">行政預約唯讀</a><a href="?entry=management">本人工作帳號管理</a></nav></main>
 <script type="module">
 const config = {
   apiKey: 'AIzaSyCI8fLR7R3_MK1wU48m9h6Ujc69wsSOV2Q',
@@ -15,6 +15,8 @@ const access = new URLSearchParams(location.search).get('entry') || 'bookings';
 const login = document.querySelector('#login'), status = document.querySelector('#status');
 const labels = {bookings:'繩索場地預約｜行政唯讀查詢',management:'本人工作帳號管理驗收'};
 const heading = document.querySelector('#heading');
+const canonicalBookingUrl='https://break777tw-sys.github.io/SENJIE/experiments/role-login/?entry=bookings';
+let inLine = false;
 if (Object.hasOwn(labels,access)) {
   heading.textContent = labels[access];
   if (access === 'bookings') {
@@ -22,6 +24,18 @@ if (Object.hasOwn(labels,access)) {
     document.querySelector('#description').textContent='請使用已核准的 Google 帳號登入，查詢正式場地預約。此入口僅供查閱。若從 LINE 開啟時無法登入，請改用 Safari 等外部瀏覽器開啟。';
     document.querySelector('nav').hidden = true;
     document.querySelector('nav').style.display = 'none';
+    inLine=/\bLine\//i.test(navigator.userAgent);
+    document.querySelector('#line-notice').hidden=!inLine;
+    const copy=document.querySelector('#copy-entry');
+    copy.hidden=false;
+    copy.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(canonicalBookingUrl);
+        status.textContent='已複製。可貼到 Safari 或 Chrome 網址列開啟。';
+      } catch {
+        status.textContent='無法自動複製，請長按目前網址並複製至 Safari 或 Chrome。';
+      }
+    });
   }
 }
 async function setup(){
@@ -33,13 +47,32 @@ async function setup(){
   provider.setCustomParameters({prompt:'select_account'});
   status.textContent='請選擇已核准的 Google 帳號。';
   login.disabled=false;
-  login.addEventListener('click',async()=>{
-    login.disabled=true;
+  let busy=false;
+  function failureMessage(error){
+    const code=typeof error?.code==='string'?error.code:'';
+    const messages={
+      'auth/popup-blocked':'瀏覽器阻擋 Google 登入視窗。請使用 Google 官方登入按鈕，或改用 Safari／Chrome。',
+      'auth/popup-closed-by-user':'Google 登入視窗已關閉，請重新登入。',
+      'auth/cancelled-popup-request':'登入已取消，請重新選擇帳號。',
+      'auth/web-storage-unsupported':'目前瀏覽器無法完成 Google 驗證。請改用 Safari／Chrome。',
+      'auth/network-request-failed':'Google 登入網路連線失敗，請確認網路後重試。',
+      'auth/unauthorized-domain':'Google 登入來源未獲核准，請使用正式登入連結。',
+      'auth/user-disabled':'目前 Google 登入帳號無法使用。請聯繫管理者。',
+      'auth/account-exists-with-different-credential':'這個帳號需使用原來的登入方式。請聯繫管理者。',
+      'auth/invalid-credential':'Google 登入憑證無效或已逾時，請重新登入。'
+    };
+    if(inLine)return 'LINE 內建瀏覽器可能無法登入 Google。請以 Safari／Chrome 開啟同一連結。';
+    return messages[code]||'尚未完成 Google 登入。請改用另一種登入方式或重新選擇帳號。';
+  }
+  async function completeLogin(signIn){
+    if(busy)return;
+    busy=true;login.disabled=true;
     status.textContent='正在驗證 Google 身分…';
     try {
-      const result=await authSdk.signInWithPopup(auth,provider);
+      const result=await signIn();
       const token=await result.user.getIdToken(true);
       if(typeof token!=='string'||!token||token.length>8192)throw Error('INVALID_LOGIN');
+      status.textContent=access==='bookings'?'Google 身分已驗證，正在前往唯讀入口…':'Google 身分已驗證，正在進入管理驗收…';
       const form=document.createElement('form');
       form.method='post';form.action=gateway;form.target='_self';form.autocomplete='off';
       for(const [name,value] of [['entry',access],['firebaseToken',token]]){
@@ -47,12 +80,41 @@ async function setup(){
       }
       document.body.append(form);
       form.submit();
-    } catch {
+    } catch(error) {
       await authSdk.signOut(auth).catch(()=>{});
-      status.textContent='尚未完成登入。請重新選擇帳號。';
-      login.disabled=false;
+      status.textContent=failureMessage(error);
+      busy=false;login.disabled=false;
     }
-  });
+  }
+  login.addEventListener('click',()=>completeLogin(()=>authSdk.signInWithPopup(auth,provider)));
+  if(access==='bookings'&&!inLine){
+    // Official Google Identity Services button. Exchange its Google ID token for the
+    // same Firebase credential; the existing server still independently authenticates and authorizes.
+    const script=document.createElement('script');
+    script.src='https://accounts.google.com/gsi/client';
+    script.async=true;
+    script.referrerPolicy='strict-origin-when-cross-origin';
+    script.addEventListener('load',()=>{
+      try{
+        const googleIdentity=window.google.accounts.id;
+        googleIdentity.initialize({
+          client_id:'613410225822-fp9phc2i8jkv205c4gcmel8mlc75aajp.apps.googleusercontent.com',
+          auto_select:false,use_fedcm_for_button:true,
+          callback(response){
+            if(typeof response?.credential!=='string'||!response.credential)return;
+            completeLogin(()=>authSdk.signInWithCredential(auth,authSdk.GoogleAuthProvider.credential(response.credential)));
+          }
+        });
+        const official=document.querySelector('#google-button');
+        official.hidden=false;
+        googleIdentity.renderButton(official,{theme:'outline',size:'large',type:'standard',text:'signin_with',width:250});
+        login.textContent='備用 Google 登入方式';
+      }catch{
+        document.querySelector('#google-button').hidden=true;
+      }
+    },{once:true});
+    document.head.append(script);
+  }
 }
 setup().catch(()=>{status.textContent='目前無法準備登入，請稍後重試。';});
 </script></body></html>
