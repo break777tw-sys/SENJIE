@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>森林人探索顧問有限公司</title>
   <link rel="stylesheet" href="company.css?v=353d63aedac1">
-  <script type="module" src="company.js?v=9ef340db97da"></script>
+  <script>
+    if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+  <script type="module" src="company.js?v=445307ff508a"></script>
 </head>
 <body>
   <a class="skip" href="#content">跳到主要內容</a>
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="wordmark brand-identity" href="#content"><img class="brand-logo" src="branding/forestpeople-official-logo.png" alt="" width="416" height="452"><span>森林人探索顧問有限公司</span></a>
+      <a class="wordmark brand-identity" href="#top"><img class="brand-logo" src="branding/forestpeople-official-logo.png" alt="" width="416" height="452"><span>森林人探索顧問有限公司</span></a>
       <nav aria-label="官網導覽">
         <a href="#about">關於森林人</a>
         <a href="#programs">課程主題</a>
@@ -507,7 +510,7 @@
         <a href="https://script.google.com/macros/s/AKfycby1tJxVH6vKFSuIesnfJo70sc4GLrBTLxT18niSpsvkjrEz6mR0bJko40ARUxeNyC5LCQ/exec">直接開啟工作台</a>
       </details>
     </div>
-    <a href="#content">回到頁首 ↑</a>
+    <a href="#top">回到頁首 ↑</a>
   </footer>
 </body>
 </html>

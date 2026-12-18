@@ -64,11 +64,40 @@ for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener('click', () => revealTarget(link.hash));
 }
 
-window.addEventListener('hashchange', () => revealTarget(location.hash));
-window.addEventListener('pageshow', () => {
+// A clean homepage entry should start at the header, including Safari page restores.
+// Never override a fragment link, or scroll after the visitor starts interacting.
+let homeResetCancelled = Boolean(location.hash);
+let homeResetCycle = 0;
+function cancelHomeReset() {
+  homeResetCancelled = true;
+}
+for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+  window.addEventListener(event, cancelHomeReset, { passive: true });
+}
+
+function restoreHomepageTop(event) {
+  if (event.persisted) homeResetCancelled = Boolean(location.hash);
+  const cycle = ++homeResetCycle;
+  function resetIfStillHome() {
+    if (cycle !== homeResetCycle || homeResetCancelled || location.hash) return;
+    window.scrollTo(0, 0);
+  }
+  resetIfStillHome();
+  requestAnimationFrame(() => requestAnimationFrame(resetIfStillHome));
+  // WebKit can restore scroll after pageshow; this bounded retry still cancels on input.
+  setTimeout(resetIfStillHome, 150);
+}
+
+window.addEventListener('pagehide', cancelHomeReset);
+window.addEventListener('hashchange', () => {
+  cancelHomeReset();
+  revealTarget(location.hash);
+});
+window.addEventListener('pageshow', event => {
   const audience = audiences.find(option => option.checked) ?? audiences[0];
   const group = needGroups.find(panel => panel.dataset.needGroup === audience.value);
   chooseAudience(audience, group.querySelector('input:checked'));
   revealTarget(location.hash);
+  restoreHomepageTop(event);
 });
 revealTarget(location.hash);
